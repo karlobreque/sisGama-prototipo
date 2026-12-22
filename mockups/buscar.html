@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Buscar guardias · Sistema Gama</title>
+  <title>Buscar guardia · Sistema Gama</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>body{font-family:'Inter',system-ui,sans-serif}</style>
@@ -16,8 +16,13 @@
         <span class="text-lg font-bold tracking-tight">Sistema Gama</span>
         <span class="ml-2 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">Mockup</span>
       </div>
+      <nav class="hidden items-center gap-5 text-sm font-medium text-slate-600 md:flex">
+        <a href="buscar.html" class="text-indigo-700">Buscar guardia</a>
+        <a href="buscar-instalacion.html" class="hover:text-indigo-600">Consultar por instalación</a>
+        <a href="verificar-ingreso.html" class="hover:text-indigo-600">Verificar ingreso</a>
+      </nav>
       <div class="flex items-center gap-3">
-        <span class="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 sm:inline">Reclutador · Solo lectura</span>
+        <span class="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 lg:inline">Reclutador · Solo lectura</span>
         <a href="login.html" class="text-sm font-medium text-slate-500 hover:text-indigo-600">Salir</a>
       </div>
     </div>
@@ -26,189 +31,163 @@
   <main class="mx-auto max-w-6xl px-4 py-8">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-extrabold tracking-tight">Buscar guardias</h1>
-        <p class="mt-1 text-sm text-slate-500">Filtra por guardia o por instalación. Los datos son ficticios.</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Búsqueda por persona</p>
+        <h1 class="mt-1 text-2xl font-extrabold tracking-tight">Buscar guardia</h1>
+        <p class="mt-1 text-sm text-slate-500">Busca a un guardia por RUT o nombre y revisa su semáforo, categorías, bloqueos y trayectoria. Para ver los registros de un local usa <a href="buscar-instalacion.html" class="font-semibold text-indigo-600 hover:underline">Consultar por instalación →</a></p>
       </div>
-      <span class="text-xs text-slate-400">Vista: reclutador (sin registro de datos)</span>
+      <span class="text-xs text-slate-400">Datos ficticios</span>
     </div>
 
-    <!-- Filters -->
+    <!-- Filtros: solo guardia -->
     <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
-      <div class="flex gap-1 rounded-xl bg-slate-100 p-1 text-sm font-semibold sm:inline-flex">
-        <button class="rounded-lg bg-white px-4 py-2 text-indigo-700 shadow-sm">Por guardia</button>
-        <button class="rounded-lg px-4 py-2 text-slate-600 hover:text-slate-900">Por instalación</button>
-      </div>
-      <div class="mt-4 grid gap-3 md:grid-cols-12">
+      <div class="grid gap-3 md:grid-cols-12">
         <div class="md:col-span-5">
-          <label class="mb-1 block text-xs font-semibold text-slate-600">RUT o nombre del guardia</label>
-          <input value="Juan" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" placeholder="Ej. 12.345.678-9">
+          <label for="g-q" class="mb-1 block text-xs font-semibold text-slate-600">RUT o nombre del guardia</label>
+          <input id="g-q" type="search" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" placeholder="Ej. Juan o 12.345.678-5" autocomplete="off">
         </div>
-        <div class="md:col-span-5">
-          <label class="mb-1 block text-xs font-semibold text-slate-600">Instalación (opcional)</label>
-          <select class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500">
-            <option>Todas las instalaciones</option>
-            <option selected>Lider 60 · La Reina</option>
-            <option>Jumbo · Viña del Mar</option>
-            <option>Nestlé · Maipú</option>
+        <div class="md:col-span-4">
+          <label for="g-inst" class="mb-1 block text-xs font-semibold text-slate-600">Instalación actual (opcional)</label>
+          <select id="g-inst" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500"></select>
+        </div>
+        <div class="md:col-span-2">
+          <label for="g-sem" class="mb-1 block text-xs font-semibold text-slate-600">Semáforo</label>
+          <select id="g-sem" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500">
+            <option value="">Todos</option>
+            <option value="verde">Verde</option>
+            <option value="amarillo">Amarillo</option>
+            <option value="rojo">Rojo</option>
           </select>
         </div>
-        <div class="flex items-end md:col-span-2">
-          <button class="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Buscar</button>
+        <div class="flex items-end md:col-span-1">
+          <button id="g-btn" type="button" class="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Buscar</button>
         </div>
       </div>
-      <div class="mt-3 flex flex-wrap gap-2 text-xs">
-        <span class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Filtro activo: <b>Juan</b></span>
-        <span class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Instalación: <b>Lider 60</b></span>
-        <button class="rounded-full px-2 py-1 font-medium text-indigo-600 hover:underline">Limpiar</button>
-      </div>
+      <div id="g-chips" class="mt-3 flex flex-wrap items-center gap-2 text-xs"></div>
     </div>
 
-    <!-- Results -->
-    <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+    <!-- Resultados -->
+    <div id="res-guardias" class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white">
       <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-        <h2 class="font-bold">3 guardias encontrados</h2>
-        <span class="text-xs text-slate-400">Ordenados por relevancia</span>
+        <h2 id="g-count" class="font-bold">—</h2>
+        <span class="text-xs text-slate-400">Cada fila abre la ficha del guardia</span>
       </div>
-      <div class="divide-y divide-slate-100">
-        <!-- Row 1 -->
-        <a href="ficha-guardia.html" class="flex flex-col gap-4 px-5 py-4 transition hover:bg-slate-50 sm:flex-row sm:items-center">
-          <div class="flex min-w-0 flex-1 items-center gap-3">
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-500"><svg viewBox="0 0 24 24" fill="currentColor" class="h-[60%] w-[60%]"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></div>
-            <div class="min-w-0">
-              <p class="truncate font-bold">Juan Pérez Soto</p>
-              <p class="text-xs text-slate-500">12.345.678-9 · 2 años 3 meses de experiencia</p>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 sm:w-72">
-            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">Sierra</span>
-            <span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">Bloqueo Lider 60</span>
-          </div>
-          <div class="flex items-center gap-2 sm:w-40 sm:justify-end">
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800"><span class="h-2 w-2 rounded-full bg-amber-500"></span> Amarillo</span>
-            <span class="text-indigo-600">→</span>
-          </div>
-        </a>
-        <!-- Row 2 -->
-        <a href="ficha-guardia.html" class="flex flex-col gap-4 px-5 py-4 transition hover:bg-slate-50 sm:flex-row sm:items-center">
-          <div class="flex min-w-0 flex-1 items-center gap-3">
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-500"><svg viewBox="0 0 24 24" fill="currentColor" class="h-[60%] w-[60%]"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></div>
-            <div class="min-w-0">
-              <p class="truncate font-bold">Juan Molina Rojas</p>
-              <p class="text-xs text-slate-500">14.222.333-4 · 8 meses de experiencia</p>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 sm:w-72">
-            <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">Nuevo</span>
-          </div>
-          <div class="flex items-center gap-2 sm:w-40 sm:justify-end">
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800"><span class="h-2 w-2 rounded-full bg-amber-500"></span> Amarillo</span>
-            <span class="text-indigo-600">→</span>
-          </div>
-        </a>
-        <!-- Row 3 -->
-        <a href="ficha-guardia.html" class="flex flex-col gap-4 px-5 py-4 transition hover:bg-slate-50 sm:flex-row sm:items-center">
-          <div class="flex min-w-0 flex-1 items-center gap-3">
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-500"><svg viewBox="0 0 24 24" fill="currentColor" class="h-[60%] w-[60%]"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></div>
-            <div class="min-w-0">
-              <p class="truncate font-bold">Juan Carlos Díaz</p>
-              <p class="text-xs text-slate-500">9.876.543-2 · 5 años de experiencia</p>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 sm:w-72">
-            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">Sierra</span>
-          </div>
-          <div class="flex items-center gap-2 sm:w-40 sm:justify-end">
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> Verde</span>
-            <span class="text-indigo-600">→</span>
-          </div>
-        </a>
+      <div id="g-list" class="divide-y divide-slate-100"></div>
+      <div id="g-empty" class="hidden px-5 py-10 text-center text-sm text-slate-500">
+        <p class="font-semibold text-slate-700">No se encontraron guardias</p>
+        <p class="mt-1">Prueba con otro nombre, RUT o limpia los filtros.</p>
       </div>
     </div>
 
-    <!-- By-installation results -->
-    <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 class="font-bold">Registros de la instalación: Lider 60 · La Reina</h2>
-          <p class="mt-1 text-sm text-slate-600">Al filtrar por <b>Lider 60</b> se listan los registros de esa instalación por <b>día / mes / año</b> para saber si un guardia puede ingresar allí. El emisor (supervisor + empresa) siempre es visible.</p>
-        </div>
-        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">4 registros · 2 guardias</span>
-      </div>
-
-      <!-- Filters (visual) -->
-      <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
-        <span class="font-semibold text-slate-500">Año:</span>
-        <span class="rounded-full bg-indigo-600 px-3 py-1 font-semibold text-white">Todos</span>
-        <span class="rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-600">2026</span>
-        <span class="rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-600">2025</span>
-        <span class="ml-1 font-semibold text-slate-500">Tipo:</span>
-        <span class="rounded-full bg-indigo-600 px-3 py-1 font-semibold text-white">Todos</span>
-        <span class="rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-600">Negativos</span>
-        <span class="rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-600">Positivos</span>
-        <span class="rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-600">Traslados</span>
-      </div>
-
-      <div class="mt-4 overflow-x-auto">
-        <table class="w-full min-w-[860px] text-left text-sm">
-          <thead class="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
-            <tr>
-              <th class="py-2 pr-4 font-semibold">Fecha (día · mes · año)</th>
-              <th class="py-2 pr-4 font-semibold">Guardia</th>
-              <th class="py-2 pr-4 font-semibold">Evento</th>
-              <th class="py-2 pr-4 font-semibold">Emisor</th>
-              <th class="py-2 pr-4 font-semibold">Evidencia</th>
-              <th class="py-2 font-semibold">Bloqueo / estado en este local</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            <tr>
-              <td class="py-2.5 pr-4 whitespace-nowrap text-slate-500"><b class="text-slate-800">12</b> · Dic · 2026</td>
-              <td class="py-2.5 pr-4 font-medium">Juan Pérez Soto</td>
-              <td class="py-2.5 pr-4"><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">EV-02</span> Amonestación · faltas reiteradas</td>
-              <td class="py-2.5 pr-4 text-slate-600">C. Muñoz · Seguridad Andes</td>
-              <td class="py-2.5 pr-4 text-slate-600">✓ Carta N.º 2</td>
-              <td class="py-2.5"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">Bloqueado · solo este local</span></td>
-            </tr>
-            <tr>
-              <td class="py-2.5 pr-4 whitespace-nowrap text-slate-500"><b class="text-slate-800">15</b> · Jun · 2026</td>
-              <td class="py-2.5 pr-4 font-medium">María López Vega</td>
-              <td class="py-2.5 pr-4"><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">EV-06</span> Buena conducta <span class="ml-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">Positivo</span></td>
-              <td class="py-2.5 pr-4 text-slate-600">C. Muñoz · Seguridad Andes</td>
-              <td class="py-2.5 pr-4 text-slate-600">✓ Correo de la empresa</td>
-              <td class="py-2.5"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">Apto · sin bloqueo</span></td>
-            </tr>
-            <tr>
-              <td class="py-2.5 pr-4 whitespace-nowrap text-slate-500"><b class="text-slate-800">10</b> · Nov · 2025</td>
-              <td class="py-2.5 pr-4 font-medium">María López Vega</td>
-              <td class="py-2.5 pr-4"><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">EV-13</span> Ascenso a sierra <span class="ml-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">Positivo</span></td>
-              <td class="py-2.5 pr-4 text-slate-600">C. Muñoz · Seguridad Andes</td>
-              <td class="py-2.5 pr-4 text-slate-600">✓ Registro de la empresa</td>
-              <td class="py-2.5"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">Apto · sin bloqueo</span></td>
-            </tr>
-            <tr>
-              <td class="py-2.5 pr-4 whitespace-nowrap text-slate-500"><b class="text-slate-800">20</b> · Ago · 2025</td>
-              <td class="py-2.5 pr-4 font-medium">Juan Pérez Soto</td>
-              <td class="py-2.5 pr-4"><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">EV-09</span> Recomendación de la directiva del local <span class="ml-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">Positivo</span></td>
-              <td class="py-2.5 pr-4 text-slate-600">C. Muñoz · Seguridad Andes</td>
-              <td class="py-2.5 pr-4 text-slate-600">✓ Carta de la directiva</td>
-              <td class="py-2.5"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">Sin bloqueo</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="mt-4 grid gap-3 md:grid-cols-2">
-        <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-          <b>Resultado del filtro:</b> 1 bloqueo local vigente (Juan Pérez Soto, desde 12-12-2026). No puede ingresar a Lider 60, pero no tiene bloqueo de cadena.
-        </div>
-        <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          <b>María López Vega:</b> sin bloqueos en este local; cuenta con registros positivos (buena conducta y ascenso a sierra) y categoría sierra vigente.
-        </div>
-      </div>
-      <p class="mt-3 text-xs text-slate-400">Datos ficticios · Vista de resumen (tipo, fecha, emisor, evidencia): el detalle completo de cada registro lo ve la empresa emisora. Este listado se corresponde con <code class="rounded bg-slate-100 px-1 py-0.5">datos/seed.json</code> (instalación INS-001, Lider 60).</p>
+    <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
+      <p class="font-semibold text-slate-800">¿Qué ve el reclutador?</p>
+      <p class="mt-1">Solo lectura. Cada fila muestra el semáforo, las categorías vigentes (sierra / líder), los bloqueos vigentes (local o cadena) y la empresa empleadora. El detalle completo de cada registro queda en la empresa emisora.</p>
     </div>
   </main>
 
-  <footer class="mx-auto max-w-6xl px-4 pb-8 text-xs text-slate-400">Mockup estático · <a class="hover:underline" href="../index.html">Volver a la presentación</a></footer>
+  <footer class="mx-auto max-w-6xl px-4 py-8 text-xs text-slate-400">Mockup estático · <a class="hover:underline" href="../index.html">Volver a la presentación</a></footer>
+
+  <script>
+    /* ===== Datos ficticios embebidos (desde datos/seed.json) ===== */
+    const SEED = {"meta":{"nombre":"Sistema Gama · datos ficticios de prueba","version":"1.0","fecha":"2026-12-21","advertencia":"Todos los nombres, RUT, correos, empresas y locales son FICTICIOS. Sirven solo para probar el sistema y los mockups. Los RUT son válidos en dígito verificador pero no corresponden a personas reales.","empresa_por_defecto_para_todos":"Todas las entidades (usuarios, supervisores, guardias, registros) están vinculadas a una empresa (empresa_id).","contrasena_demo_sugerida":"demo1234 (solo para entorno de pruebas)"},"empresas":[{"id":"E-01","nombre":"Seguridad Andes SpA","rut":"76.123.456-0","ciudad":"Santiago"},{"id":"E-02","nombre":"Guardias del Sur Ltda.","rut":"77.654.321-7","ciudad":"Viña del Mar"},{"id":"E-03","nombre":"Custodia Pacífico SpA","rut":"78.987.654-1","ciudad":"Santiago"}],"zonas":[{"id":"Z-01","empresa_id":"E-01","nombre":"Zona Norte","zonal_usuario_id":"U-02"},{"id":"Z-02","empresa_id":"E-01","nombre":"Zona Sur","zonal_usuario_id":"U-03"},{"id":"Z-03","empresa_id":"E-02","nombre":"Zona Centro","zonal_usuario_id":"U-10"},{"id":"Z-04","empresa_id":"E-03","nombre":"Zona Metropolitana","zonal_usuario_id":"U-16"}],"usuarios":[{"id":"U-01","empresa_id":"E-01","rol":"admin_empresa","nombre":"Rodrigo Salazar","cargo":"Gerente general","email":"rsalazar@andes.cl"},{"id":"U-02","empresa_id":"E-01","rol":"zonal","nombre":"Paula Contreras","zona_id":"Z-01","email":"pcontreras@andes.cl"},{"id":"U-03","empresa_id":"E-01","rol":"zonal","nombre":"Marcela Ortiz","zona_id":"Z-02","email":"mortiz@andes.cl"},{"id":"U-04","empresa_id":"E-01","rol":"reclutador","nombre":"Valentina Ríos","email":"vrios@andes.cl"},{"id":"U-05","empresa_id":"E-01","rol":"supervisor","nombre":"Carlos Muñoz","zona_id":"Z-01","supervisor_id":"S-01","email":"cmunoz@andes.cl"},{"id":"U-06","empresa_id":"E-01","rol":"supervisor","nombre":"Luis Paredes","zona_id":"Z-01","supervisor_id":"S-02","email":"lparedes@andes.cl"},{"id":"U-07","empresa_id":"E-01","rol":"supervisor","nombre":"Andrea Silva","zona_id":"Z-02","supervisor_id":"S-03","email":"asilva@andes.cl"},{"id":"U-08","empresa_id":"E-01","rol":"supervisor","nombre":"Jorge Fuentes","zona_id":"Z-02","supervisor_id":"S-04","email":"jfuentes@andes.cl"},{"id":"U-09","empresa_id":"E-02","rol":"admin_empresa","nombre":"Patricio Herrera","cargo":"Gerente","email":"pherrera@guardiasdelsur.cl"},{"id":"U-10","empresa_id":"E-02","rol":"zonal","nombre":"Rosa Méndez","zona_id":"Z-03","email":"rmendez@guardiasdelsur.cl"},{"id":"U-11","empresa_id":"E-02","rol":"reclutador","nombre":"Camila Soto","email":"csoto@guardiasdelsur.cl"},{"id":"U-12","empresa_id":"E-02","rol":"supervisor","nombre":"Diego Araya","zona_id":"Z-03","supervisor_id":"S-05","email":"daraya@guardiasdelsur.cl"},{"id":"U-13","empresa_id":"E-02","rol":"supervisor","nombre":"Paola Núñez","zona_id":"Z-03","supervisor_id":"S-06","email":"pnunez@guardiasdelsur.cl"},{"id":"U-14","empresa_id":"E-02","rol":"supervisor","nombre":"Sergio Ibarra","zona_id":"Z-03","supervisor_id":"S-07","email":"sibarra@guardiasdelsur.cl"},{"id":"U-15","empresa_id":"E-03","rol":"admin_empresa","nombre":"Fernanda Lagos","cargo":"Gerente","email":"flagos@custodiapacifico.cl"},{"id":"U-16","empresa_id":"E-03","rol":"zonal","nombre":"Iván Castilla","zona_id":"Z-04","email":"icastilla@custodiapacifico.cl"},{"id":"U-17","empresa_id":"E-03","rol":"reclutador","nombre":"Ignacio Peña","email":"ipena@custodiapacifico.cl"},{"id":"U-18","empresa_id":"E-03","rol":"supervisor","nombre":"Héctor Bravo","zona_id":"Z-04","supervisor_id":"S-08","email":"hbravo@custodiapacifico.cl"},{"id":"U-19","empresa_id":"E-03","rol":"supervisor","nombre":"Carolina Vega","zona_id":"Z-04","supervisor_id":"S-09","email":"cvega@custodiapacifico.cl"}],"supervisores":[{"id":"S-01","empresa_id":"E-01","usuario_id":"U-05","zona_id":"Z-01","nombre":"Carlos Muñoz","zonal_id":"U-02","licencia_vence":"2027-06-30","estado_vinculo":"activo","acceso_habilitado":true,"nota":"Licencia vigente y empresa activa"},{"id":"S-02","empresa_id":"E-01","usuario_id":"U-06","zona_id":"Z-01","nombre":"Luis Paredes","zonal_id":"U-02","licencia_vence":"2026-12-01","estado_vinculo":"activo","acceso_habilitado":false,"nota":"Licencia vencida → acceso bloqueado"},{"id":"S-03","empresa_id":"E-01","usuario_id":"U-07","zona_id":"Z-02","nombre":"Andrea Silva","zonal_id":"U-03","licencia_vence":"2027-01-08","estado_vinculo":"activo","acceso_habilitado":true,"nota":"Licencia vigente, por vencer (18 días)"},{"id":"S-04","empresa_id":"E-01","usuario_id":"U-08","zona_id":"Z-02","nombre":"Jorge Fuentes","zonal_id":"U-03","licencia_vence":"2028-03-15","estado_vinculo":"desvinculado","fecha_desvinculacion":"2026-12-05","notificado_por":"U-01","acceso_habilitado":false,"nota":"Licencia vigente pero desvinculado → acceso bloqueado"},{"id":"S-05","empresa_id":"E-02","usuario_id":"U-12","zona_id":"Z-03","nombre":"Diego Araya","zonal_id":"U-10","licencia_vence":"2027-11-30","estado_vinculo":"activo","acceso_habilitado":true},{"id":"S-06","empresa_id":"E-02","usuario_id":"U-13","zona_id":"Z-03","nombre":"Paola Núñez","zonal_id":"U-10","licencia_vence":"2028-02-28","estado_vinculo":"activo","acceso_habilitado":true},{"id":"S-07","empresa_id":"E-02","usuario_id":"U-14","zona_id":"Z-03","nombre":"Sergio Ibarra","zonal_id":"U-10","licencia_vence":"2027-07-31","estado_vinculo":"desvinculado","fecha_desvinculacion":"2026-11-30","notificado_por":"U-09","acceso_habilitado":false,"nota":"Desvinculado por el gerente de la empresa"},{"id":"S-08","empresa_id":"E-03","usuario_id":"U-18","zona_id":"Z-04","nombre":"Héctor Bravo","zonal_id":"U-16","licencia_vence":"2027-10-31","estado_vinculo":"activo","acceso_habilitado":true},{"id":"S-09","empresa_id":"E-03","usuario_id":"U-19","zona_id":"Z-04","nombre":"Carolina Vega","zonal_id":"U-16","licencia_vence":"2026-08-31","estado_vinculo":"activo","acceso_habilitado":false,"nota":"Licencia vencida → acceso bloqueado"}],"clientes_finales":[{"id":"C-01","nombre":"Lider"},{"id":"C-02","nombre":"Jumbo"},{"id":"C-03","nombre":"Nestlé"},{"id":"C-04","nombre":"Aerolínea del Pacífico"},{"id":"C-05","nombre":"Constructora Andes"}],"instalaciones":[{"id":"INS-001","cliente_id":"C-01","cliente":"Lider","nombre":"Lider 60","direccion":"Av. Larraín 9600, La Reina","formato":"Lider Express","ciudad":"Santiago"},{"id":"INS-002","cliente_id":"C-01","cliente":"Lider","nombre":"Lider 12","direccion":"Av. Irarrázaval 1200, Ñuñoa","formato":"Super Lider","ciudad":"Santiago"},{"id":"INS-003","cliente_id":"C-01","cliente":"Lider","nombre":"Lider 45","direccion":"Av. Libertad 450, Viña del Mar","formato":"Lider Express","ciudad":"Viña del Mar"},{"id":"INS-004","cliente_id":"C-02","cliente":"Jumbo","nombre":"Jumbo Viña del Mar","direccion":"Av. Marina 120, Viña del Mar","formato":"Jumbo","ciudad":"Viña del Mar"},{"id":"INS-005","cliente_id":"C-02","cliente":"Jumbo","nombre":"Jumbo Maipú","direccion":"Av. Pajaritos 1900, Maipú","formato":"Jumbo","ciudad":"Santiago"},{"id":"INS-006","cliente_id":"C-03","cliente":"Nestlé","nombre":"Bodega Nestlé Maipú","direccion":"Camino a Rinconada 501, Maipú","formato":"Bodega","ciudad":"Santiago"},{"id":"INS-007","cliente_id":"C-04","cliente":"Aerolínea del Pacífico","nombre":"Mostrador Aeropuerto SCL","direccion":"Av. Armando Cortínez, Pudahuel","formato":"Atención a clientes","ciudad":"Santiago"},{"id":"INS-008","cliente_id":"C-05","cliente":"Constructora Andes","nombre":"Obra Costanera","direccion":"Av. Costanera 2500, Las Condes","formato":"Constructora / control de ingreso","ciudad":"Santiago"}],"guardias":[{"id":"G-01","nombre":"Juan Pérez Soto","rut":"12.345.678-5","empresa_id":"E-01","estado":"activo","supervisor_id":"S-01","instalacion_id":"INS-001","os10_vence":"2027-08-31","os10_vigente":true,"semaforo":"amarillo","experiencia":"2 años 3 meses","nota":"Bloqueo solo en Lider 60; recomendable para otras instalaciones","fecha_nacimiento":"1992-04-15","edad":34,"nacionalidad":"Chilena","pais_origen":"Chile","residencia":"Av. Larraín 9600, La Reina","comuna":"La Reina","ciudad":"Santiago","region":"Metropolitana","permanencia_definitiva":null,"foto_perfil":null},{"id":"G-02","nombre":"María López Vega","rut":"13.555.111-2","empresa_id":"E-01","estado":"activo","supervisor_id":"S-01","instalacion_id":"INS-001","os10_vence":"2027-05-31","os10_vigente":true,"semaforo":"verde","experiencia":"1 año 11 meses","fecha_nacimiento":"1988-09-22","edad":38,"nacionalidad":"Chilena","pais_origen":"Chile","residencia":"Av. Irarrázaval 1200, Ñuñoa","comuna":"Ñuñoa","ciudad":"Santiago","region":"Metropolitana","permanencia_definitiva":null,"foto_perfil":null},{"id":"G-03","nombre":"Pedro Rojas Muñoz","rut":"16.888.777-9","empresa_id":"E-02","estado":"activo","supervisor_id":"S-06","instalacion_id":"INS-004","os10_vence":"2026-10-31","os10_vigente":false,"semaforo":"rojo","experiencia":"3 años 2 meses","nota":"Bloqueo de cadena Lider; OS-10 vencido","fecha_nacimiento":"1995-01-30","edad":31,"nacionalidad":"Chilena","pais_origen":"Chile","residencia":"Av. Libertad 450, Viña del Mar","comuna":"Viña del Mar","ciudad":"Viña del Mar","region":"Valparaíso","permanencia_definitiva":null,"foto_perfil":null},{"id":"G-04","nombre":"Juan Molina Rojas","rut":"14.222.333-3","empresa_id":"E-01","estado":"activo","supervisor_id":"S-01","instalacion_id":"INS-006","os10_vence":"2028-01-31","os10_vigente":true,"semaforo":"amarillo","experiencia":"8 meses","nota":"Nuevo en el rubro","fecha_nacimiento":"2003-06-11","edad":23,"nacionalidad":"Venezolana","pais_origen":"Venezuela","residencia":"Av. Pajaritos 1900, Maipú","comuna":"Maipú","ciudad":"Santiago","region":"Metropolitana","permanencia_definitiva":true,"foto_perfil":null},{"id":"G-05","nombre":"Camila Torres Bravo","rut":"17.111.222-2","empresa_id":"E-02","estado":"activo","supervisor_id":"S-05","instalacion_id":"INS-003","os10_vence":"2027-09-30","os10_vigente":true,"semaforo":"verde","experiencia":"2 años 9 meses","fecha_nacimiento":"1990-11-05","edad":36,"nacionalidad":"Chilena","pais_origen":"Chile","residencia":"Av. Marina 120, Viña del Mar","comuna":"Viña del Mar","ciudad":"Viña del Mar","region":"Valparaíso","permanencia_definitiva":null,"foto_perfil":null},{"id":"G-06","nombre":"Diego Fuentes Lara","rut":"15.666.444-8","empresa_id":"E-01","estado":"activo","supervisor_id":"S-03","instalacion_id":"INS-002","os10_vence":"2027-12-31","os10_vigente":true,"semaforo":"verde","experiencia":"1 año 6 meses","fecha_nacimiento":"1998-02-17","edad":28,"nacionalidad":"Chilena","pais_origen":"Chile","residencia":"Av. Irarrázaval 1200, Ñuñoa","comuna":"Ñuñoa","ciudad":"Santiago","region":"Metropolitana","permanencia_definitiva":null,"foto_perfil":null},{"id":"G-07","nombre":"Sofía Ramírez Cruz","rut":"19.222.333-4","empresa_id":"E-02","estado":"postulante","supervisor_id":null,"instalacion_id":null,"os10_vence":"2027-03-31","os10_vigente":true,"semaforo":"amarillo","experiencia":"Sin experiencia","nota":"Postulante; sin supervisor ni instalación asignados","fecha_nacimiento":"2004-08-03","edad":22,"nacionalidad":"Peruana","pais_origen":"Perú","residencia":"Santiago Centro","comuna":"Santiago","ciudad":"Santiago","region":"Metropolitana","permanencia_definitiva":false,"foto_perfil":null},{"id":"G-08","nombre":"Rodrigo Vega Salas","rut":"11.999.888-3","empresa_id":"E-03","estado":"activo","supervisor_id":"S-08","instalacion_id":"INS-007","os10_vence":"2027-06-30","os10_vigente":true,"semaforo":"amarillo","experiencia":"3 años 5 meses","nota":"Perdió categoría sierra; cambio pedido por cliente (no imputable como falta)","fecha_nacimiento":"1985-12-19","edad":41,"nacionalidad":"Chilena","pais_origen":"Chile","residencia":"Av. Armando Cortínez, Pudahuel","comuna":"Pudahuel","ciudad":"Santiago","region":"Metropolitana","permanencia_definitiva":null,"foto_perfil":null},{"id":"G-09","nombre":"Patricia Muñoz Rivas","rut":"14.777.555-5","empresa_id":"E-02","estado":"activo","supervisor_id":"S-06","instalacion_id":"INS-005","os10_vence":"2028-04-30","os10_vigente":true,"semaforo":"verde","experiencia":"2 años 1 mes","fecha_nacimiento":"1993-07-27","edad":33,"nacionalidad":"Chilena","pais_origen":"Chile","residencia":"Av. Pajaritos 1900, Maipú","comuna":"Maipú","ciudad":"Santiago","region":"Metropolitana","permanencia_definitiva":null,"foto_perfil":null},{"id":"G-10","nombre":"Héctor Núñez Soto","rut":"16.333.222-1","empresa_id":"E-01","estado":"desvinculado","supervisor_id":"S-03","instalacion_id":null,"os10_vence":"2026-06-30","os10_vigente":false,"semaforo":"rojo","experiencia":"2 años 1 mes","nota":"Desvinculado; bloqueo de cadena Lider vigente","fecha_nacimiento":"1991-03-09","edad":35,"nacionalidad":"Chilena","pais_origen":"Chile","residencia":"Av. Vicuña Mackenna 5000, La Florida","comuna":"La Florida","ciudad":"Santiago","region":"Metropolitana","permanencia_definitiva":null,"foto_perfil":null},{"id":"G-11","nombre":"Ana Pizarro León","rut":"18.111.444-4","empresa_id":"E-03","estado":"activo","supervisor_id":"S-08","instalacion_id":"INS-008","os10_vence":"2027-09-30","os10_vigente":true,"semaforo":"verde","experiencia":"1 año 3 meses","fecha_nacimiento":"1997-10-14","edad":29,"nacionalidad":"Boliviana","pais_origen":"Bolivia","residencia":"Av. Costanera 2500, Las Condes","comuna":"Las Condes","ciudad":"Santiago","region":"Metropolitana","permanencia_definitiva":true,"foto_perfil":null},{"id":"G-12","nombre":"Luis Carrasco Méndez","rut":"20.555.666-4","empresa_id":"E-01","estado":"activo","supervisor_id":"S-03","instalacion_id":"INS-002","os10_vence":"2027-04-30","os10_vigente":true,"semaforo":"amarillo","experiencia":"1 año 2 meses","nota":"Bloqueo local en Lider 12 con vigencia hasta 31-03-2027","fecha_nacimiento":"2000-05-21","edad":26,"nacionalidad":"Chilena","pais_origen":"Chile","residencia":"Av. Irarrázaval 1200, Ñuñoa","comuna":"Ñuñoa","ciudad":"Santiago","region":"Metropolitana","permanencia_definitiva":null,"foto_perfil":null}],"periodos_laborales":[{"id":"PL-001","guardia_id":"G-01","empresa_id":"E-03","instalacion_id":"INS-006","desde":"2023-06-01","hasta":"2023-12-31","motivo_salida":"Renuncia voluntaria"},{"id":"PL-002","guardia_id":"G-01","empresa_id":"E-02","instalacion_id":"INS-004","desde":"2024-01-15","hasta":"2025-02-28","motivo_salida":"Cambio de instalación solicitado"},{"id":"PL-003","guardia_id":"G-01","empresa_id":"E-01","instalacion_id":"INS-001","desde":"2025-03-01","hasta":null,"motivo_salida":null},{"id":"PL-004","guardia_id":"G-02","empresa_id":"E-01","instalacion_id":"INS-001","desde":"2025-01-10","hasta":null,"motivo_salida":null},{"id":"PL-005","guardia_id":"G-03","empresa_id":"E-01","instalacion_id":"INS-002","desde":"2024-02-01","hasta":"2025-04-15","motivo_salida":"Despido art. 160"},{"id":"PL-006","guardia_id":"G-03","empresa_id":"E-02","instalacion_id":"INS-004","desde":"2025-05-01","hasta":null,"motivo_salida":null},{"id":"PL-007","guardia_id":"G-04","empresa_id":"E-01","instalacion_id":"INS-006","desde":"2026-04-01","hasta":null,"motivo_salida":null},{"id":"PL-008","guardia_id":"G-05","empresa_id":"E-03","instalacion_id":"INS-007","desde":"2023-07-01","hasta":"2024-02-01","motivo_salida":"Cambio de empresa (mejor oferta)"},{"id":"PL-009","guardia_id":"G-05","empresa_id":"E-02","instalacion_id":"INS-003","desde":"2024-03-01","hasta":null,"motivo_salida":null},{"id":"PL-010","guardia_id":"G-06","empresa_id":"E-01","instalacion_id":"INS-002","desde":"2025-06-01","hasta":null,"motivo_salida":null},{"id":"PL-011","guardia_id":"G-08","empresa_id":"E-03","instalacion_id":"INS-007","desde":"2025-02-01","hasta":null,"motivo_salida":null},{"id":"PL-012","guardia_id":"G-09","empresa_id":"E-02","instalacion_id":"INS-005","desde":"2024-11-01","hasta":null,"motivo_salida":null},{"id":"PL-013","guardia_id":"G-10","empresa_id":"E-01","instalacion_id":"INS-002","desde":"2024-09-01","hasta":"2026-09-30","motivo_salida":"Despido art. 160"},{"id":"PL-014","guardia_id":"G-11","empresa_id":"E-03","instalacion_id":"INS-008","desde":"2026-02-01","hasta":null,"motivo_salida":null},{"id":"PL-015","guardia_id":"G-12","empresa_id":"E-01","instalacion_id":"INS-002","desde":"2025-10-01","hasta":null,"motivo_salida":null}],"categorias":[{"id":"CAT-001","guardia_id":"G-01","tipo":"sierra","instalacion_id":"INS-001","desde":"2025-08-20","hasta":null,"estado":"vigente","otorgada_por_empresa_id":"E-01"},{"id":"CAT-002","guardia_id":"G-01","tipo":"lider","instalacion_id":"INS-001","desde":"2025-06-15","hasta":null,"estado":"vigente","otorgada_por_empresa_id":"E-01"},{"id":"CAT-003","guardia_id":"G-02","tipo":"sierra","instalacion_id":"INS-001","desde":"2025-11-10","hasta":null,"estado":"vigente","otorgada_por_empresa_id":"E-01"},{"id":"CAT-004","guardia_id":"G-05","tipo":"lider","instalacion_id":"INS-003","desde":"2025-04-01","hasta":null,"estado":"vigente","otorgada_por_empresa_id":"E-02"},{"id":"CAT-005","guardia_id":"G-06","tipo":"sierra","instalacion_id":"INS-002","desde":"2026-03-15","hasta":null,"estado":"vigente","otorgada_por_empresa_id":"E-01"},{"id":"CAT-006","guardia_id":"G-08","tipo":"sierra","instalacion_id":"INS-007","desde":"2025-05-01","hasta":"2026-09-30","estado":"perdida","otorgada_por_empresa_id":"E-03"},{"id":"CAT-007","guardia_id":"G-09","tipo":"sierra","instalacion_id":"INS-005","desde":"2025-07-01","hasta":null,"estado":"vigente","otorgada_por_empresa_id":"E-02"},{"id":"CAT-008","guardia_id":"G-11","tipo":"lider","instalacion_id":"INS-008","desde":"2026-08-01","hasta":null,"estado":"vigente","otorgada_por_empresa_id":"E-03"}],"registros":[{"id":"EVT-001","guardia_id":"G-01","empresa_id":"E-01","supervisor_id":"S-01","instalacion_id":"INS-001","tipo_codigo":"EV-02","tipo":"Amonestación","signo":"negativo","detalle":"Faltas reiteradas; 2 cartas de amonestación; problemas de conducta.","fecha":"2026-12-12T10:05:00","vigente_desde":"2026-12-12","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Carta de amonestación","evidencia_ref":"Carta N.º 2","bloqueo_generado":"local","estado":"vigente"},{"id":"EVT-002","guardia_id":"G-01","empresa_id":"E-01","supervisor_id":"S-01","instalacion_id":"INS-001","tipo_codigo":"EV-09","tipo":"Recomendación de la directiva del local","signo":"positivo","detalle":"Recomendado por la directiva de Lider 60 para subir a sierra.","fecha":"2025-08-20T11:00:00","vigente_desde":"2025-08-20","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Carta de la directiva","evidencia_ref":"Carta recomendación 2025","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-003","guardia_id":"G-01","empresa_id":"E-02","supervisor_id":"S-05","instalacion_id":"INS-004","tipo_codigo":"EV-10","tipo":"Cambio de instalación","signo":"neutro","detalle":"Cambio de Jumbo Viña del Mar a Lider 60 a solicitud del supervisor. Destino: Lider 60. Inicio: 01-03-2025.","fecha":"2025-02-10T15:30:00","vigente_desde":"2025-02-10","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Registro interno","evidencia_ref":"SOL-2025-041","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-004","guardia_id":"G-01","empresa_id":"E-02","supervisor_id":"S-06","instalacion_id":"INS-004","tipo_codigo":"EV-08","tipo":"Responsabilidad","signo":"positivo","detalle":"Cumplimiento y puntualidad destacados durante el turno.","fecha":"2025-01-05T09:00:00","vigente_desde":"2025-01-05","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Correo de la empresa","evidencia_ref":"Correo supervisor 05-01-2025","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-005","guardia_id":"G-02","empresa_id":"E-01","supervisor_id":"S-01","instalacion_id":"INS-001","tipo_codigo":"EV-06","tipo":"Buena conducta","signo":"positivo","detalle":"Buen trato con el equipo y con los clientes del local.","fecha":"2026-06-15T12:00:00","vigente_desde":"2026-06-15","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Correo de la empresa","evidencia_ref":"Correo 15-06-2026","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-006","guardia_id":"G-02","empresa_id":"E-01","supervisor_id":"S-01","instalacion_id":"INS-001","tipo_codigo":"EV-13","tipo":"Ascenso a sierra","signo":"positivo","detalle":"Ascenso a categoría sierra tras recomendación de la directiva del local.","fecha":"2025-11-10T10:00:00","vigente_desde":"2025-11-10","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Registro de la empresa","evidencia_ref":"ASC-2025-07","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-007","guardia_id":"G-03","empresa_id":"E-02","supervisor_id":"S-05","instalacion_id":"INS-003","tipo_codigo":"EV-05","tipo":"Hecho grave (robo)","signo":"negativo","detalle":"Robo en instalación. La empresa Lider notifica bloqueo de toda la cadena a la empresa de seguridad.","fecha":"2026-10-28T22:15:00","vigente_desde":"2026-10-28","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Parte / denuncia","evidencia_ref":"Parte 2026-1028","bloqueo_generado":"cadena","estado":"vigente"},{"id":"EVT-008","guardia_id":"G-03","empresa_id":"E-01","supervisor_id":"S-03","instalacion_id":"INS-002","tipo_codigo":"EV-04","tipo":"Despido / salida","signo":"negativo","detalle":"Despido con artículo 160 del Código del Trabajo. Término de relación laboral el 15-04-2025.","fecha":"2025-04-15T17:00:00","vigente_desde":"2025-04-15","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Carta de despido","evidencia_ref":"Carta despido 15-04-2025","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-009","guardia_id":"G-04","empresa_id":"E-01","supervisor_id":"S-01","instalacion_id":"INS-006","tipo_codigo":"EV-07","tipo":"Buena presentación","signo":"positivo","detalle":"Uniforme y presentación correctos durante el turno.","fecha":"2026-09-10T08:30:00","vigente_desde":"2026-09-10","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Registro interno","evidencia_ref":"REG-2026-0910","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-010","guardia_id":"G-05","empresa_id":"E-02","supervisor_id":"S-05","instalacion_id":"INS-003","tipo_codigo":"EV-06","tipo":"Buena conducta","signo":"positivo","detalle":"Excelente disposición con clientes y compañeros.","fecha":"2026-05-10T13:00:00","vigente_desde":"2026-05-10","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Correo de la empresa","evidencia_ref":"Correo 10-05-2026","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-011","guardia_id":"G-06","empresa_id":"E-01","supervisor_id":"S-03","instalacion_id":"INS-002","tipo_codigo":"EV-13","tipo":"Ascenso a sierra","signo":"positivo","detalle":"Recomendación de la directiva del local y aprobación de la empresa para ascenso a sierra.","fecha":"2026-03-15T10:00:00","vigente_desde":"2026-03-15","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Registro de la empresa","evidencia_ref":"ASC-2026-03","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-012","guardia_id":"G-08","empresa_id":"E-03","supervisor_id":"S-08","instalacion_id":"INS-007","tipo_codigo":"EV-14","tipo":"Pérdida del cargo sierra","signo":"negativo","detalle":"Pérdida de categoría sierra por bajo desempeño en el liderazgo de grupo. Registro conservado.","fecha":"2026-09-30T16:00:00","vigente_desde":"2026-09-30","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Registro de la empresa","evidencia_ref":"PER-2026-09","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-013","guardia_id":"G-08","empresa_id":"E-03","supervisor_id":"S-08","instalacion_id":"INS-007","tipo_codigo":"EV-11","tipo":"Cambio solicitado por el cliente","signo":"neutro","detalle":"Cliente solicita cambio de guardia por presencia/modales. No imputable como falta.","fecha":"2026-11-05T09:15:00","vigente_desde":"2026-11-05","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Correo del cliente","evidencia_ref":"Correo mostrador 05-11-2026","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-014","guardia_id":"G-08","empresa_id":"E-03","supervisor_id":"S-08","instalacion_id":"INS-007","tipo_codigo":"EV-08","tipo":"Responsabilidad","signo":"positivo","detalle":"Cumplimiento destacado en manejo de contingencias del turno.","fecha":"2026-02-20T11:30:00","vigente_desde":"2026-02-20","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Registro interno","evidencia_ref":"REG-2026-0220","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-015","guardia_id":"G-09","empresa_id":"E-02","supervisor_id":"S-06","instalacion_id":"INS-005","tipo_codigo":"EV-08","tipo":"Responsabilidad","signo":"positivo","detalle":"Puntualidad y cumplimiento sobresalientes.","fecha":"2026-04-18T10:00:00","vigente_desde":"2026-04-18","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Correo de la empresa","evidencia_ref":"Correo 18-04-2026","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-016","guardia_id":"G-09","empresa_id":"E-02","supervisor_id":"S-06","instalacion_id":"INS-005","tipo_codigo":"EV-13","tipo":"Ascenso a sierra","signo":"positivo","detalle":"Ascenso a sierra tras recomendación de la directiva de Jumbo Maipú.","fecha":"2025-07-01T10:00:00","vigente_desde":"2025-07-01","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Registro de la empresa","evidencia_ref":"ASC-2025-04","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-017","guardia_id":"G-10","empresa_id":"E-01","supervisor_id":"S-03","instalacion_id":"INS-002","tipo_codigo":"EV-05","tipo":"Hecho grave (agresión)","signo":"negativo","detalle":"Agresión a compañero de turno. Lider notifica bloqueo de toda la cadena.","fecha":"2026-09-20T23:00:00","vigente_desde":"2026-09-20","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Acta","evidencia_ref":"Acta 20-09-2026","bloqueo_generado":"cadena","estado":"vigente"},{"id":"EVT-018","guardia_id":"G-10","empresa_id":"E-01","supervisor_id":"S-03","instalacion_id":"INS-002","tipo_codigo":"EV-04","tipo":"Despido / salida","signo":"negativo","detalle":"Despido con artículo 160 del Código del Trabajo. Término de relación laboral el 30-09-2026.","fecha":"2026-09-30T12:00:00","vigente_desde":"2026-09-30","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Carta de despido","evidencia_ref":"Carta despido 30-09-2026","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-019","guardia_id":"G-11","empresa_id":"E-03","supervisor_id":"S-08","instalacion_id":"INS-008","tipo_codigo":"EV-08","tipo":"Responsabilidad","signo":"positivo","detalle":"Buen control de ingreso de maquinaria y registro de novedades.","fecha":"2026-06-01T18:00:00","vigente_desde":"2026-06-01","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Registro interno","evidencia_ref":"REG-2026-0601","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-020","guardia_id":"G-12","empresa_id":"E-01","supervisor_id":"S-03","instalacion_id":"INS-002","tipo_codigo":"EV-03","tipo":"Problemas de conducta","signo":"negativo","detalle":"Conducta inapropiada con usuario del local. Bloqueo solo del local Lider 12 con vigencia hasta 31-03-2027.","fecha":"2026-08-22T14:20:00","vigente_desde":"2026-08-22","vigente_hasta":"2027-03-31","evidencia_check":true,"evidencia_tipo":"Acta","evidencia_ref":"Acta 22-08-2026","bloqueo_generado":"local","estado":"vigente"},{"id":"EVT-021","guardia_id":"G-12","empresa_id":"E-01","supervisor_id":"S-03","instalacion_id":"INS-002","tipo_codigo":"EV-07","tipo":"Buena presentación","signo":"positivo","detalle":"Presentación personal impecable durante el turno.","fecha":"2026-07-15T09:00:00","vigente_desde":"2026-07-15","vigente_hasta":null,"evidencia_check":true,"evidencia_tipo":"Registro interno","evidencia_ref":"REG-2026-0715","bloqueo_generado":"ninguno","estado":"vigente"},{"id":"EVT-022","guardia_id":"G-06","empresa_id":"E-01","supervisor_id":"S-03","instalacion_id":"INS-002","tipo_codigo":"EV-01","tipo":"Faltas reiteradas (sin respaldo)","signo":"negativo","detalle":"Registro ingresado SIN check de documentación: NO es válido, NO afecta calificación ni bloqueos.","fecha":"2026-12-01T08:00:00","vigente_desde":"2026-12-01","vigente_hasta":null,"evidencia_check":false,"evidencia_tipo":null,"evidencia_ref":null,"bloqueo_generado":"ninguno","estado":"no_valido"}],"bloqueos":[{"id":"BL-001","guardia_id":"G-01","tipo":"local","instalacion_id":"INS-001","cadena_id":"C-01","alcance_texto":"Solo Lider 60 · La Reina","desde":"2026-12-12","hasta":null,"motivo_registro_id":"EVT-001","empresa_emisora_id":"E-01","notificado_por_cliente":"Lider","estado":"vigente"},{"id":"BL-002","guardia_id":"G-03","tipo":"cadena","instalacion_id":null,"cadena_id":"C-01","alcance_texto":"Toda la cadena Lider (todo el país)","desde":"2026-10-28","hasta":null,"motivo_registro_id":"EVT-007","empresa_emisora_id":"E-02","notificado_por_cliente":"Lider","estado":"vigente"},{"id":"BL-003","guardia_id":"G-10","tipo":"cadena","instalacion_id":null,"cadena_id":"C-01","alcance_texto":"Toda la cadena Lider (todo el país)","desde":"2026-09-20","hasta":null,"motivo_registro_id":"EVT-017","empresa_emisora_id":"E-01","notificado_por_cliente":"Lider","estado":"vigente"},{"id":"BL-004","guardia_id":"G-12","tipo":"local","instalacion_id":"INS-002","cadena_id":"C-01","alcance_texto":"Solo Lider 12 · Ñuñoa","desde":"2026-08-22","hasta":"2027-03-31","motivo_registro_id":"EVT-020","empresa_emisora_id":"E-01","notificado_por_cliente":"Lider","estado":"vigente"}]};
+
+    const $ = (sel) => document.querySelector(sel);
+    const E = Object.fromEntries(SEED.empresas.map(e => [e.id, e.nombre]));
+    const INST = Object.fromEntries(SEED.instalaciones.map(i => [i.id, i]));
+    const CLI = Object.fromEntries(SEED.clientes_finales.map(c => [c.id, c.nombre]));
+    const AVATAR = '<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-500"><svg viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></div>';
+    const SEM = {
+      verde: { label: 'Verde', cls: 'bg-emerald-100 text-emerald-800', dot: 'bg-emerald-500' },
+      amarillo: { label: 'Amarillo', cls: 'bg-amber-100 text-amber-800', dot: 'bg-amber-500' },
+      rojo: { label: 'Rojo', cls: 'bg-rose-100 text-rose-800', dot: 'bg-rose-500' }
+    };
+
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function norm(s) { return String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function soloDigitos(s) { return String(s ?? '').replace(/\D/g, ''); }
+    function dataBadge(txt, cls) {
+      return '<span class="inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ' + cls + '">' + esc(txt) + '</span>';
+    }
+    function bloquesVigentes(guardiaId) {
+      return SEED.bloqueos.filter(b => b.guardia_id === guardiaId && b.estado === 'vigente');
+    }
+    function bloqueoCorto(b) {
+      return b.tipo === 'cadena' ? ('Cadena ' + (CLI[b.cadena_id] || '')) : (INST[b.instalacion_id] ? INST[b.instalacion_id].nombre : 'Local');
+    }
+
+    // Select de instalaciones
+    $('#g-inst').innerHTML = '<option value="">Todas las instalaciones</option>' +
+      SEED.instalaciones.map(i => `<option value="${esc(i.id)}">${esc(i.nombre)} · ${esc(i.cliente)} (${esc(i.ciudad)})</option>`).join('');
+
+    function renderGuardias() {
+      const q = $('#g-q').value.trim();
+      const inst = $('#g-inst').value;
+      const sem = $('#g-sem').value;
+      const qn = norm(q), qd = soloDigitos(q);
+
+      const list = SEED.guardias.filter(g => {
+        if (inst && g.instalacion_id !== inst) return false;
+        if (sem && g.semaforo !== sem) return false;
+        if (!q) return true;
+        const matchNombre = norm(g.nombre).includes(qn);
+        const matchRut = norm(g.rut).includes(qn) || (qd.length > 0 && soloDigitos(g.rut).includes(qd));
+        return matchNombre || matchRut;
+      });
+
+      // Chips de filtros activos
+      const chips = [];
+      if (q) chips.push('Búsqueda: <b>' + esc(q) + '</b>');
+      if (inst) chips.push('Instalación: <b>' + esc(INST[inst].nombre) + '</b>');
+      if (sem) chips.push('Semáforo: <b>' + esc(SEM[sem].label) + '</b>');
+      $('#g-chips').innerHTML = chips.length
+        ? chips.map(c => `<span class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">${c}</span>`).join('') +
+          '<button type="button" id="g-clear" class="rounded-full px-2 py-1 font-medium text-indigo-600 hover:underline">Limpiar filtros</button>'
+        : '<span class="text-slate-400">Sin filtros: se muestran todos los guardias.</span>';
+      const clearBtn = $('#g-clear');
+      if (clearBtn) clearBtn.addEventListener('click', () => { $('#g-q').value = ''; $('#g-inst').value = ''; $('#g-sem').value = ''; renderGuardias(); });
+
+      $('#g-count').textContent = list.length === 1 ? '1 guardia encontrado' : list.length + ' guardias encontrados';
+
+      const rows = list.map(g => {
+        const semInfo = SEM[g.semaforo] || SEM.amarillo;
+        const cats = SEED.categorias.filter(c => c.guardia_id === g.id && c.estado === 'vigente').map(c => c.tipo);
+        const blocks = bloquesVigentes(g.id);
+        const estadoCls = g.estado === 'activo' ? 'bg-emerald-50 text-emerald-700' : (g.estado === 'postulante' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-600');
+        const instTxt = g.instalacion_id ? INST[g.instalacion_id].nombre + ' · ' + INST[g.instalacion_id].ciudad : 'Sin instalación asignada';
+        return `<a href="ficha-guardia.html" class="flex flex-col gap-4 px-5 py-4 transition hover:bg-slate-50 sm:flex-row sm:items-center">
+          <div class="flex min-w-0 flex-1 items-center gap-3">
+            ${AVATAR}
+            <div class="min-w-0">
+              <p class="truncate font-bold">${esc(g.nombre)}</p>
+              <p class="text-xs text-slate-500">${esc(g.rut)} · ${esc(g.edad)} años · ${esc(g.nacionalidad)} · ${esc(g.experiencia)} de experiencia</p>
+              <p class="mt-0.5 text-xs text-slate-400">${esc(E[g.empresa_id] || '')} · ${esc(instTxt)}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 sm:w-80">
+            ${dataBadge(g.estado, estadoCls)}
+            ${cats.map(c => dataBadge(c === 'sierra' ? 'Sierra' : 'Líder', 'bg-indigo-50 text-indigo-700')).join('')}
+            ${blocks.map(b => dataBadge('Bloqueo ' + bloqueoCorto(b), b.tipo === 'cadena' ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-700')).join('')}
+          </div>
+          <div class="flex items-center gap-2 sm:w-36 sm:justify-end">
+            <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${semInfo.cls}"><span class="h-2 w-2 rounded-full ${semInfo.dot}"></span>${semInfo.label}</span>
+            <span class="text-indigo-600">→</span>
+          </div>
+        </a>`;
+      }).join('');
+
+      $('#g-list').innerHTML = rows;
+      $('#g-list').classList.toggle('hidden', list.length === 0);
+      $('#g-empty').classList.toggle('hidden', list.length !== 0);
+    }
+
+    // Eventos
+    $('#g-q').addEventListener('input', renderGuardias);
+    $('#g-inst').addEventListener('change', renderGuardias);
+    $('#g-sem').addEventListener('change', renderGuardias);
+    $('#g-btn').addEventListener('click', (e) => { e.preventDefault(); renderGuardias(); });
+
+    renderGuardias();
+  </script>
 </body>
 </html>
