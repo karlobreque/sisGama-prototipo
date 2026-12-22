@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel admin empresa · Sistema Gama</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:'Inter',system-ui,sans-serif}</style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-10 border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-2">
+        <a href="../index.html" class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-extrabold text-white">SG</a>
+        <span class="text-lg font-bold tracking-tight">Sistema Gama</span>
+        <span class="ml-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">Mockup</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700 sm:inline">Admin empresa · Seguridad Andes</span>
+        <a href="login.html" class="text-sm font-medium text-slate-500 hover:text-indigo-600">Salir</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight">Panel de la empresa</h1>
+        <p class="mt-1 text-sm text-slate-500">Seguridad Andes · Encargado/gerente con rol admin · datos ficticios</p>
+      </div>
+      <button class="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">+ Agregar supervisor</button>
+    </div>
+
+    <!-- KPIs -->
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Supervisores</p>
+        <p class="mt-2 text-3xl font-extrabold">4</p>
+        <p class="mt-1 text-xs text-slate-500">2 habilitados · 1 vencido · 1 desvinculado</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Guardias activos</p>
+        <p class="mt-2 text-3xl font-extrabold">5</p>
+        <p class="mt-1 text-xs text-slate-500">en 4 instalaciones</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Zonas</p>
+        <p class="mt-2 text-3xl font-extrabold">2</p>
+        <p class="mt-1 text-xs text-slate-500">Zona Norte · Zona Sur</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Reclutadores</p>
+        <p class="mt-2 text-3xl font-extrabold">1</p>
+        <p class="mt-1 text-xs text-slate-500">solo lectura</p>
+      </div>
+    </div>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-3">
+      <!-- Supervisors -->
+      <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white lg:col-span-2">
+        <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+          <h2 class="font-bold">Supervisores</h2>
+          <span class="text-xs text-slate-400">El admin agrega supervisores; no crea guardias</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[680px] text-left text-sm">
+            <thead class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <tr><th class="px-5 py-3 font-semibold">Supervisor</th><th class="px-5 py-3 font-semibold">Zona</th><th class="px-5 py-3 font-semibold">Licencia</th><th class="px-5 py-3 font-semibold">Vínculo</th><th class="px-5 py-3 font-semibold">Acceso</th><th class="px-5 py-3"></th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="px-5 py-3"><p class="font-semibold">Carlos Muñoz</p><p class="text-xs text-slate-500">c.munoz@andes.cl</p></td>
+                <td class="px-5 py-3">Zona Norte</td>
+                <td class="px-5 py-3"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">Vigente · 30-06-2027</span></td>
+                <td class="px-5 py-3"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">Activo</span></td>
+                <td class="px-5 py-3 text-emerald-700 font-semibold">Habilitado</td>
+                <td class="px-5 py-3 text-right"><button class="text-sm font-semibold text-rose-600 hover:underline">Notificar desvinculación</button></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3"><p class="font-semibold">Andrea Silva</p><p class="text-xs text-slate-500">a.silva@andes.cl</p></td>
+                <td class="px-5 py-3">Zona Sur</td>
+                <td class="px-5 py-3"><span class="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700">Vence en 18 días</span></td>
+                <td class="px-5 py-3"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">Activo</span></td>
+                <td class="px-5 py-3 text-emerald-700 font-semibold">Habilitado</td>
+                <td class="px-5 py-3 text-right"><button class="text-sm font-semibold text-rose-600 hover:underline">Notificar desvinculación</button></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3"><p class="font-semibold">Luis Paredes</p><p class="text-xs text-slate-500">l.paredes@andes.cl</p></td>
+                <td class="px-5 py-3">Zona Norte</td>
+                <td class="px-5 py-3"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">Vencida · 01-12-2026</span></td>
+                <td class="px-5 py-3"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">Activo</span></td>
+                <td class="px-5 py-3 font-semibold text-rose-700">Bloqueado</td>
+                <td class="px-5 py-3 text-right"><button class="text-sm font-semibold text-indigo-600 hover:underline">Actualizar licencia</button></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3"><p class="font-semibold">Jorge Fuentes</p><p class="text-xs text-slate-500">j.fuentes@andes.cl</p></td>
+                <td class="px-5 py-3">Zona Sur</td>
+                <td class="px-5 py-3"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">Vigente · 15-03-2028</span></td>
+                <td class="px-5 py-3"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">Desvinculado</span></td>
+                <td class="px-5 py-3 font-semibold text-slate-500">Bloqueado</td>
+                <td class="px-5 py-3 text-right"><span class="text-xs text-slate-400">Desvinculado 05-12-2026</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="border-t border-slate-100 px-5 py-3 text-xs text-slate-500">Sin licencia vigente, sin empresa activa o desvinculado → el supervisor pierde acceso a lectura y registro.</p>
+      </section>
+
+      <aside class="space-y-6">
+        <section class="rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 class="font-bold">Notificar desvinculación</h2>
+          <p class="mt-1 text-sm text-slate-600">Solo el encargado/gerente puede notificar la desvinculación de un supervisor.</p>
+          <form class="mt-3 space-y-3" onsubmit="return false">
+            <select class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option>Seleccionar supervisor…</option><option>Andrea Silva</option><option>Carlos Muñoz</option></select>
+            <input type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            <button class="w-full rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700">Notificar desvinculación</button>
+          </form>
+          <p class="mt-2 text-xs text-slate-400">Queda registro de quién notificó y cuándo.</p>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 class="font-bold">Zonas</h2>
+          <ul class="mt-2 space-y-2 text-sm">
+            <li class="flex justify-between"><span>Zona Norte</span><span class="text-slate-500">2 supervisores</span></li>
+            <li class="flex justify-between"><span>Zona Sur</span><span class="text-slate-500">2 supervisores</span></li>
+          </ul>
+          <a href="panel-zonal.html" class="mt-3 inline-block text-sm font-semibold text-indigo-600 hover:underline">Ver panel del zonal →</a>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
+          <p class="font-semibold text-slate-800">Alta jerárquica</p>
+          <p class="mt-1">Admin (encargado/gerente) → supervisores y usuarios.<br>Supervisor → guardias y registros.<br>Reclutador → solo lectura.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="mx-auto max-w-6xl px-4 pb-8 text-xs text-slate-400">Mockup estático · <a class="hover:underline" href="../index.html">Volver a la presentación</a></footer>
+</body>
+</html>

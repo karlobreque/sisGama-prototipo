@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Gama · Prototipo UI/UX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:'Inter',system-ui,sans-serif}</style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <!-- Top bar -->
+  <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-extrabold text-white">SG</span>
+        <span class="text-lg font-bold tracking-tight">Sistema Gama</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+        <a href="#empresas" class="hover:text-indigo-600">Empresas</a>
+        <a href="#mockups" class="hover:text-indigo-600">Mockups</a>
+        <a href="#flujo" class="hover:text-indigo-600">Flujo</a>
+        <a href="#semaforo" class="hover:text-indigo-600">Semáforo</a>
+        <a href="#docs" class="hover:text-indigo-600">Documentación</a>
+      </nav>
+      <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Prototipo · Beta</span>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="mx-auto max-w-6xl px-4 py-14 md:py-20">
+      <div class="grid items-center gap-10 md:grid-cols-2">
+        <div>
+          <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-indigo-600">Presentación del proyecto</p>
+          <h1 class="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
+            Historial y bloqueos de guardias,<br><span class="text-indigo-600">claros para decidir.</span>
+          </h1>
+          <p class="mt-5 text-lg leading-relaxed text-slate-600">
+            Sistema Gama es una plataforma web (responsive) para empresas de guardias en Chile.
+            Centraliza la trayectoria, los registros, los bloqueos y la categoría de cada guardia
+            para que contratar y asignar sea rápido, objetivo y en regla.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#mockups" class="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">Ver mockups</a>
+            <a href="mockups/ficha-guardia.html" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700">Abrir ficha del guardia</a>
+          </div>
+          <dl class="mt-9 grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-xl border border-slate-200 bg-white p-3">
+              <dt class="text-xs font-medium text-slate-500">Solo web</dt>
+              <dd class="mt-1 text-sm font-bold">Responsive</dd>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3">
+              <dt class="text-xs font-medium text-slate-500">Equipo</dt>
+              <dd class="mt-1 text-sm font-bold">2 fullstack</dd>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3">
+              <dt class="text-xs font-medium text-slate-500">Primera entrega</dt>
+              <dd class="mt-1 text-sm font-bold">~3 meses</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Mini preview card -->
+        <div class="relative">
+          <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-indigo-100 to-emerald-100 blur-2xl"></div>
+          <div class="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-200 text-slate-500"><svg viewBox="0 0 24 24" fill="currentColor" class="h-[60%] w-[60%]"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></div>
+                <div>
+                  <p class="font-bold leading-tight">Juan Pérez Soto</p>
+                  <p class="text-xs text-slate-500">12.345.678-9 · Guardia activo</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
+                <span class="h-2 w-2 rounded-full bg-amber-500"></span> Amarillo
+              </span>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">Sierra</span>
+              <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Buena conducta</span>
+              <span class="rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">Bloqueo local · Lider 60</span>
+            </div>
+            <div class="mt-4 space-y-2 text-sm">
+              <div class="flex justify-between rounded-lg bg-slate-50 px-3 py-2"><span class="text-slate-600">Experiencia</span><span class="font-semibold">2 años 3 meses</span></div>
+              <div class="flex justify-between rounded-lg bg-slate-50 px-3 py-2"><span class="text-slate-600">Último registro</span><span class="font-semibold">Amonestación · Lider 60</span></div>
+              <div class="flex justify-between rounded-lg bg-slate-50 px-3 py-2"><span class="text-slate-600">Empresas</span><span class="font-semibold">3</span></div>
+            </div>
+            <p class="mt-4 text-[11px] leading-relaxed text-slate-400">Vista de ejemplo. Datos ficticios solo para el prototipo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Empresas (publicidad / prueba social) -->
+  <section id="empresas" class="border-t border-slate-200 bg-slate-900 py-12 text-white">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Red de empresas de seguridad</p>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight md:text-3xl">Empresas que confían en Sistema Gama</h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-300">Historial compartido y bloqueos verificados entre empresas de seguridad de todo Chile. Cada empresa accede bajo su responsabilidad y solo ve el resumen de los registros de las demás.</p>
+        </div>
+        <a href="datos.html" class="text-sm font-semibold text-indigo-300 hover:text-indigo-200">Ver empresas en los datos de prueba →</a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div class="flex items-center gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500 text-xs font-extrabold">SA</span>
+          <div class="min-w-0"><p class="truncate text-sm font-bold">Seguridad Andes</p><p class="text-[11px] text-slate-400">Santiago</p></div>
+        </div>
+        <div class="flex items-center gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-xs font-extrabold">GS</span>
+          <div class="min-w-0"><p class="truncate text-sm font-bold">Guardias del Sur</p><p class="text-[11px] text-slate-400">Viña del Mar</p></div>
+        </div>
+        <div class="flex items-center gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500 text-xs font-extrabold">CP</span>
+          <div class="min-w-0"><p class="truncate text-sm font-bold">Custodia Pacífico</p><p class="text-[11px] text-slate-400">Santiago</p></div>
+        </div>
+        <div class="flex items-center gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-xs font-extrabold">CN</span>
+          <div class="min-w-0"><p class="truncate text-sm font-bold">Centinela Norte</p><p class="text-[11px] text-slate-400">Antofagasta</p></div>
+        </div>
+        <div class="flex items-center gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500 text-xs font-extrabold">PB</span>
+          <div class="min-w-0"><p class="truncate text-sm font-bold">Protección Biobío</p><p class="text-[11px] text-slate-400">Concepción</p></div>
+        </div>
+        <div class="flex items-center gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-500 text-xs font-extrabold">VM</span>
+          <div class="min-w-0"><p class="truncate text-sm font-bold">Vigías del Maule</p><p class="text-[11px] text-slate-400">Talca</p></div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-xl bg-white/5 px-4 py-3 text-center ring-1 ring-white/10"><p class="text-lg font-extrabold">+120</p><p class="text-xs text-slate-400">guardias verificados (ejemplo)</p></div>
+        <div class="rounded-xl bg-white/5 px-4 py-3 text-center ring-1 ring-white/10"><p class="text-lg font-extrabold">6</p><p class="text-xs text-slate-400">empresas socias de ejemplo</p></div>
+        <div class="rounded-xl bg-white/5 px-4 py-3 text-center ring-1 ring-white/10"><p class="text-lg font-extrabold">Nacional</p><p class="text-xs text-slate-400">cobertura proyectada en Chile</p></div>
+      </div>
+
+      <p class="mt-5 text-[11px] leading-relaxed text-slate-500">
+        Nota de prototipo: las empresas, cifras y marcas mostradas en esta sección son <b>ficticias</b> y se usan solo como ejemplo visual de cómo se vería el espacio promocional. No representan clientes reales. Al validar el proyecto, este espacio se reserva para las empresas usuarias reales que autoricen aparecer.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mockups -->
+  <section id="mockups" class="border-t border-slate-200 bg-white py-14">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold tracking-tight md:text-3xl">Mockups en HTML</h2>
+          <p class="mt-2 text-slate-600">Páginas estáticas navegables para presentar y validar con gerentes y equipo. Ábrelas desde el navegador.</p>
+        </div>
+        <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">Datos ficticios</span>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <a href="mockups/login.html" class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg">
+          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white">🔐</div>
+          <h3 class="font-bold">Ingreso</h3>
+          <p class="mt-1 text-sm text-slate-600">Login web para supervisores, admin de empresa, zonal y reclutadores.</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-indigo-600 group-hover:underline">Abrir mockup →</span>
+        </a>
+        <a href="mockups/buscar.html" class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg">
+          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white">🔎</div>
+          <h3 class="font-bold">Buscar y filtrar</h3>
+          <p class="mt-1 text-sm text-slate-600">Búsqueda por guardia o por instalación (ej. Lider 60), con semáforo y bloqueos.</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-indigo-600 group-hover:underline">Abrir mockup →</span>
+        </a>
+        <a href="mockups/verificar-ingreso.html" class="group rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-5 transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-lg">
+          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">🚪</div>
+          <h3 class="font-bold">Verificar ingreso a instalación</h3>
+          <p class="mt-1 text-sm text-slate-600">El caso del cambio de supervisor: buscar por local y guardia para ver si puede ingresar (bloqueado, con registros o sin registros).</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-emerald-700 group-hover:underline">Abrir mockup →</span>
+        </a>
+        <a href="mockups/ficha-guardia.html" class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg">
+          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">🪪</div>
+          <h3 class="font-bold">Ficha del guardia</h3>
+          <p class="mt-1 text-sm text-slate-600">Semáforo, categorías, bloqueos, trayectoria y registros resumidos.</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-indigo-600 group-hover:underline">Abrir mockup →</span>
+        </a>
+        <a href="mockups/panel-supervisor.html" class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg">
+          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-sky-600 text-white">🛡️</div>
+          <h3 class="font-bold">Panel del supervisor</h3>
+          <p class="mt-1 text-sm text-slate-600">Sus guardias, estado de licencia, agregar guardia y crear registro.</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-indigo-600 group-hover:underline">Abrir mockup →</span>
+        </a>
+        <a href="mockups/registro-nuevo.html" class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg">
+          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-white">📝</div>
+          <h3 class="font-bold">Nuevo registro</h3>
+          <p class="mt-1 text-sm text-slate-600">Formulario de evento: tipo, detalle, evidencia (check), cambio de instalación.</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-indigo-600 group-hover:underline">Abrir mockup →</span>
+        </a>
+        <a href="mockups/panel-admin.html" class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg">
+          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-rose-600 text-white">🏢</div>
+          <h3 class="font-bold">Panel admin empresa</h3>
+          <p class="mt-1 text-sm text-slate-600">Encargado/gerente: supervisores, vencimiento de licencias y desvinculaciones.</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-indigo-600 group-hover:underline">Abrir mockup →</span>
+        </a>
+        <a href="mockups/panel-zonal.html" class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg">
+          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-teal-600 text-white">🗺️</div>
+          <h3 class="font-bold">Panel del zonal</h3>
+          <p class="mt-1 text-sm text-slate-600">Supervisores de la zona (ej. Zona Norte) y sus guardias asociados.</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-indigo-600 group-hover:underline">Abrir mockup →</span>
+        </a>
+        <a href="datos.html" class="group rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 p-5 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-lg">
+          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white">🗂️</div>
+          <h3 class="font-bold">Datos ficticios de prueba</h3>
+          <p class="mt-1 text-sm text-slate-600">3 empresas, 19 usuarios, 9 supervisores, 12 guardias con estados, 22 registros y 4 bloqueos. Todos vinculados a una empresa.</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-indigo-600 group-hover:underline">Ver dataset →</span>
+        </a>
+        <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 sm:col-span-2 lg:col-span-2">
+          <h3 class="font-bold text-slate-700">Notas del prototipo</h3>
+          <ul class="mt-2 space-y-1.5 text-sm text-slate-600">
+            <li>• Todos los datos (nombres, RUT, empresas, locales) son <b>ficticios</b>.</li>
+            <li>• Los mockups son <b>estáticos</b>: enlazan entre sí, pero los formularios no guardan datos.</li>
+            <li>• Sirven para validar <b>qué se muestra, cómo se ve y cómo se navega</b> antes de programar.</li>
+            <li>• La vista de reclutador es <b>solo lectura</b>; el detalle completo queda para la empresa emisora.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flujo -->
+  <section id="flujo" class="py-14">
+    <div class="mx-auto max-w-6xl px-4">
+      <h2 class="text-2xl font-extrabold tracking-tight md:text-3xl">Flujo principal</h2>
+      <p class="mt-2 text-slate-600">De la búsqueda a la decisión, y del hecho al registro.</p>
+      <div class="mt-8 grid gap-4 md:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <span class="text-xs font-bold text-indigo-600">01 · Reclutador</span>
+          <h3 class="mt-2 font-bold">Busca al guardia</h3>
+          <p class="mt-1 text-sm text-slate-600">Por RUT/nombre o por instalación. Ve semáforo, bloqueos y categorías.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <span class="text-xs font-bold text-indigo-600">02 · Ficha</span>
+          <h3 class="mt-2 font-bold">Revisa trayectoria</h3>
+          <p class="mt-1 text-sm text-slate-600">Empresas, duración, motivos de salida y últimos registros (resumen).</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <span class="text-xs font-bold text-indigo-600">03 · Supervisor</span>
+          <h3 class="mt-2 font-bold">Asigna y registra</h3>
+          <p class="mt-1 text-sm text-slate-600">Verifica bloqueo en la instalación; si ocurre algo, crea el registro con check de evidencia.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <span class="text-xs font-bold text-indigo-600">04 · Sistema</span>
+          <h3 class="mt-2 font-bold">Actualiza estado</h3>
+          <p class="mt-1 text-sm text-slate-600">Recalcula semáforo y bloqueos según reglas; deja todo auditado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Semáforo -->
+  <section id="semaforo" class="border-t border-slate-200 bg-white py-14">
+    <div class="mx-auto max-w-6xl px-4">
+      <h2 class="text-2xl font-extrabold tracking-tight md:text-3xl">Semáforo del guardia</h2>
+      <p class="mt-2 max-w-2xl text-slate-600">El color se calcula a partir de los registros que cuenta el guardia. Reglas exactas en definición (P-31). Propuesta visual:</p>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+          <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-emerald-500"></span><h3 class="font-bold text-emerald-900">Verde · Recomendable</h3></div>
+          <p class="mt-2 text-sm text-emerald-900/80">Sin problemas vigentes, buenos registros, experiencia y/o categoría sierra.</p>
+        </div>
+        <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+          <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-amber-500"></span><h3 class="font-bold text-amber-900">Amarillo · Con observaciones</h3></div>
+          <p class="mt-2 text-sm text-amber-900/80">Nuevo o con poca experiencia, registros leves, o bloqueo de un local específico (habilitado en otras instalaciones).</p>
+        </div>
+        <div class="rounded-2xl border border-rose-200 bg-rose-50 p-5">
+          <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-rose-500"></span><h3 class="font-bold text-rose-900">Rojo · No recomendable / bloqueo de cadena</h3></div>
+          <p class="mt-2 text-sm text-rose-900/80">Bloqueo de cadena vigente o antecedentes graves documentados.</p>
+        </div>
+      </div>
+      <p class="mt-4 text-xs text-slate-500">El color nunca va solo: siempre se acompaña de texto/ícono para no depender únicamente del tono (accesibilidad).</p>
+    </div>
+  </section>
+
+  <!-- Docs -->
+  <section id="docs" class="py-14">
+    <div class="mx-auto max-w-6xl px-4">
+      <h2 class="text-2xl font-extrabold tracking-tight md:text-3xl">Documentación del proyecto</h2>
+      <p class="mt-2 max-w-2xl text-slate-600">La documentación técnica (requerimientos, decisiones, estudio legal, datos de prueba y bitácora) se mantiene en el <b>repositorio privado</b> del proyecto. Este sitio público contiene solo el prototipo navegable.</p>
+      <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
+        <p><b>Prototipo:</b> todos los datos (nombres, RUT, empresas, locales, cifras) son ficticios; no hay información real de personas ni empresas.</p>
+        <p class="mt-1"><b>Repositorio privado:</b> <code class="rounded bg-slate-100 px-1.5 py-0.5">karlobreque/sisGama</code> (acceso restringido al equipo).</p>
+        <p class="mt-1"><b>Mockups incluidos:</b> ingreso, buscar, verificar ingreso, ficha del guardia, panel supervisor, nuevo registro, panel admin, panel zonal y visor de datos ficticios.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 bg-white py-6">
+    <div class="mx-auto max-w-6xl px-4 text-sm text-slate-500">Sistema Gama · Prototipo UI/UX · Documento vivo · 2026</div>
+  </footer>
+</body>
+</html>

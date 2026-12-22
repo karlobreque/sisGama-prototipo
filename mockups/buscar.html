@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscar guardias · Sistema Gama</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:'Inter',system-ui,sans-serif}</style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-10 border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-2">
+        <a href="../index.html" class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-extrabold text-white">SG</a>
+        <span class="text-lg font-bold tracking-tight">Sistema Gama</span>
+        <span class="ml-2 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">Mockup</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 sm:inline">Reclutador · Solo lectura</span>
+        <a href="login.html" class="text-sm font-medium text-slate-500 hover:text-indigo-600">Salir</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight">Buscar guardias</h1>
+        <p class="mt-1 text-sm text-slate-500">Filtra por guardia o por instalación. Los datos son ficticios.</p>
+      </div>
+      <span class="text-xs text-slate-400">Vista: reclutador (sin registro de datos)</span>
+    </div>
+
+    <!-- Filters -->
+    <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
+      <div class="flex gap-1 rounded-xl bg-slate-100 p-1 text-sm font-semibold sm:inline-flex">
+        <button class="rounded-lg bg-white px-4 py-2 text-indigo-700 shadow-sm">Por guardia</button>
+        <button class="rounded-lg px-4 py-2 text-slate-600 hover:text-slate-900">Por instalación</button>
+      </div>
+      <div class="mt-4 grid gap-3 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <label class="mb-1 block text-xs font-semibold text-slate-600">RUT o nombre del guardia</label>
+          <input value="Juan" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" placeholder="Ej. 12.345.678-9">
+        </div>
+        <div class="md:col-span-5">
+          <label class="mb-1 block text-xs font-semibold text-slate-600">Instalación (opcional)</label>
+          <select class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500">
+            <option>Todas las instalaciones</option>
+            <option selected>Lider 60 · La Reina</option>
+            <option>Jumbo · Viña del Mar</option>
+            <option>Nestlé · Maipú</option>
+          </select>
+        </div>
+        <div class="flex items-end md:col-span-2">
+          <button class="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Buscar</button>
+        </div>
+      </div>
+      <div class="mt-3 flex flex-wrap gap-2 text-xs">
+        <span class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Filtro activo: <b>Juan</b></span>
+        <span class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Instalación: <b>Lider 60</b></span>
+        <button class="rounded-full px-2 py-1 font-medium text-indigo-600 hover:underline">Limpiar</button>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <h2 class="font-bold">3 guardias encontrados</h2>
+        <span class="text-xs text-slate-400">Ordenados por relevancia</span>
+      </div>
+      <div class="divide-y divide-slate-100">
+        <!-- Row 1 -->
+        <a href="ficha-guardia.html" class="flex flex-col gap-4 px-5 py-4 transition hover:bg-slate-50 sm:flex-row sm:items-center">
+          <div class="flex min-w-0 flex-1 items-center gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-500"><svg viewBox="0 0 24 24" fill="currentColor" class="h-[60%] w-[60%]"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></div>
+            <div class="min-w-0">
+              <p class="truncate font-bold">Juan Pérez Soto</p>
+              <p class="text-xs text-slate-500">12.345.678-9 · 2 años 3 meses de experiencia</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 sm:w-72">
+            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">Sierra</span>
+            <span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">Bloqueo Lider 60</span>
+          </div>
+          <div class="flex items-center gap-2 sm:w-40 sm:justify-end">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800"><span class="h-2 w-2 rounded-full bg-amber-500"></span> Amarillo</span>
+            <span class="text-indigo-600">→</span>
+          </div>
+        </a>
+        <!-- Row 2 -->
+        <a href="ficha-guardia.html" class="flex flex-col gap-4 px-5 py-4 transition hover:bg-slate-50 sm:flex-row sm:items-center">
+          <div class="flex min-w-0 flex-1 items-center gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-500"><svg viewBox="0 0 24 24" fill="currentColor" class="h-[60%] w-[60%]"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></div>
+            <div class="min-w-0">
+              <p class="truncate font-bold">Juan Molina Rojas</p>
+              <p class="text-xs text-slate-500">14.222.333-4 · 8 meses de experiencia</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 sm:w-72">
+            <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">Nuevo</span>
+          </div>
+          <div class="flex items-center gap-2 sm:w-40 sm:justify-end">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800"><span class="h-2 w-2 rounded-full bg-amber-500"></span> Amarillo</span>
+            <span class="text-indigo-600">→</span>
+          </div>
+        </a>
+        <!-- Row 3 -->
+        <a href="ficha-guardia.html" class="flex flex-col gap-4 px-5 py-4 transition hover:bg-slate-50 sm:flex-row sm:items-center">
+          <div class="flex min-w-0 flex-1 items-center gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-500"><svg viewBox="0 0 24 24" fill="currentColor" class="h-[60%] w-[60%]"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></div>
+            <div class="min-w-0">
+              <p class="truncate font-bold">Juan Carlos Díaz</p>
+              <p class="text-xs text-slate-500">9.876.543-2 · 5 años de experiencia</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 sm:w-72">
+            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">Sierra</span>
+          </div>
+          <div class="flex items-center gap-2 sm:w-40 sm:justify-end">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> Verde</span>
+            <span class="text-indigo-600">→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- By-installation example -->
+    <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
+      <h2 class="font-bold">Ejemplo: filtrar por instalación</h2>
+      <p class="mt-1 text-sm text-slate-600">Al filtrar por <b>Lider 60</b> se listan los registros de esa instalación por día/mes/año para saber si un guardia puede ingresar allí.</p>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[640px] text-left text-sm">
+          <thead class="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+            <tr><th class="py-2 pr-4 font-semibold">Fecha</th><th class="py-2 pr-4 font-semibold">Guardia</th><th class="py-2 pr-4 font-semibold">Evento</th><th class="py-2 pr-4 font-semibold">Alcance del bloqueo</th><th class="py-2 font-semibold">Estado</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="py-2.5 pr-4 text-slate-500">12 · Dic · 2026</td><td class="py-2.5 pr-4 font-medium">Juan Pérez Soto</td><td class="py-2.5 pr-4">Amonestación · faltas reiteradas</td><td class="py-2.5 pr-4">Solo local</td><td class="py-2.5"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">Bloqueado</span></td></tr>
+            <tr><td class="py-2.5 pr-4 text-slate-500">03 · Nov · 2026</td><td class="py-2.5 pr-4 font-medium">María López Vega</td><td class="py-2.5 pr-4">Buena presentación</td><td class="py-2.5 pr-4">—</td><td class="py-2.5"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">Apto</span></td></tr>
+            <tr><td class="py-2.5 pr-4 text-slate-500">28 · Oct · 2026</td><td class="py-2.5 pr-4 font-medium">Pedro Rojas Muñoz</td><td class="py-2.5 pr-4">Robo en instalación</td><td class="py-2.5 pr-4">Toda la cadena</td><td class="py-2.5"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">Bloqueado</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mx-auto max-w-6xl px-4 pb-8 text-xs text-slate-400">Mockup estático · <a class="hover:underline" href="../index.html">Volver a la presentación</a></footer>
+</body>
+</html>
