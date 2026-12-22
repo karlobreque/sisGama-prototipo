@@ -125,22 +125,87 @@
       </div>
     </div>
 
-    <!-- By-installation example -->
+    <!-- By-installation results -->
     <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
-      <h2 class="font-bold">Ejemplo: filtrar por instalación</h2>
-      <p class="mt-1 text-sm text-slate-600">Al filtrar por <b>Lider 60</b> se listan los registros de esa instalación por día/mes/año para saber si un guardia puede ingresar allí.</p>
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="font-bold">Registros de la instalación: Lider 60 · La Reina</h2>
+          <p class="mt-1 text-sm text-slate-600">Al filtrar por <b>Lider 60</b> se listan los registros de esa instalación por <b>día / mes / año</b> para saber si un guardia puede ingresar allí. El emisor (supervisor + empresa) siempre es visible.</p>
+        </div>
+        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">4 registros · 2 guardias</span>
+      </div>
+
+      <!-- Filters (visual) -->
+      <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-semibold text-slate-500">Año:</span>
+        <span class="rounded-full bg-indigo-600 px-3 py-1 font-semibold text-white">Todos</span>
+        <span class="rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-600">2026</span>
+        <span class="rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-600">2025</span>
+        <span class="ml-1 font-semibold text-slate-500">Tipo:</span>
+        <span class="rounded-full bg-indigo-600 px-3 py-1 font-semibold text-white">Todos</span>
+        <span class="rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-600">Negativos</span>
+        <span class="rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-600">Positivos</span>
+        <span class="rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-600">Traslados</span>
+      </div>
+
       <div class="mt-4 overflow-x-auto">
-        <table class="w-full min-w-[640px] text-left text-sm">
+        <table class="w-full min-w-[860px] text-left text-sm">
           <thead class="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
-            <tr><th class="py-2 pr-4 font-semibold">Fecha</th><th class="py-2 pr-4 font-semibold">Guardia</th><th class="py-2 pr-4 font-semibold">Evento</th><th class="py-2 pr-4 font-semibold">Alcance del bloqueo</th><th class="py-2 font-semibold">Estado</th></tr>
+            <tr>
+              <th class="py-2 pr-4 font-semibold">Fecha (día · mes · año)</th>
+              <th class="py-2 pr-4 font-semibold">Guardia</th>
+              <th class="py-2 pr-4 font-semibold">Evento</th>
+              <th class="py-2 pr-4 font-semibold">Emisor</th>
+              <th class="py-2 pr-4 font-semibold">Evidencia</th>
+              <th class="py-2 font-semibold">Bloqueo / estado en este local</th>
+            </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
-            <tr><td class="py-2.5 pr-4 text-slate-500">12 · Dic · 2026</td><td class="py-2.5 pr-4 font-medium">Juan Pérez Soto</td><td class="py-2.5 pr-4">Amonestación · faltas reiteradas</td><td class="py-2.5 pr-4">Solo local</td><td class="py-2.5"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">Bloqueado</span></td></tr>
-            <tr><td class="py-2.5 pr-4 text-slate-500">03 · Nov · 2026</td><td class="py-2.5 pr-4 font-medium">María López Vega</td><td class="py-2.5 pr-4">Buena presentación</td><td class="py-2.5 pr-4">—</td><td class="py-2.5"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">Apto</span></td></tr>
-            <tr><td class="py-2.5 pr-4 text-slate-500">28 · Oct · 2026</td><td class="py-2.5 pr-4 font-medium">Pedro Rojas Muñoz</td><td class="py-2.5 pr-4">Robo en instalación</td><td class="py-2.5 pr-4">Toda la cadena</td><td class="py-2.5"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">Bloqueado</span></td></tr>
+            <tr>
+              <td class="py-2.5 pr-4 whitespace-nowrap text-slate-500"><b class="text-slate-800">12</b> · Dic · 2026</td>
+              <td class="py-2.5 pr-4 font-medium">Juan Pérez Soto</td>
+              <td class="py-2.5 pr-4"><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">EV-02</span> Amonestación · faltas reiteradas</td>
+              <td class="py-2.5 pr-4 text-slate-600">C. Muñoz · Seguridad Andes</td>
+              <td class="py-2.5 pr-4 text-slate-600">✓ Carta N.º 2</td>
+              <td class="py-2.5"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">Bloqueado · solo este local</span></td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 whitespace-nowrap text-slate-500"><b class="text-slate-800">15</b> · Jun · 2026</td>
+              <td class="py-2.5 pr-4 font-medium">María López Vega</td>
+              <td class="py-2.5 pr-4"><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">EV-06</span> Buena conducta <span class="ml-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">Positivo</span></td>
+              <td class="py-2.5 pr-4 text-slate-600">C. Muñoz · Seguridad Andes</td>
+              <td class="py-2.5 pr-4 text-slate-600">✓ Correo de la empresa</td>
+              <td class="py-2.5"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">Apto · sin bloqueo</span></td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 whitespace-nowrap text-slate-500"><b class="text-slate-800">10</b> · Nov · 2025</td>
+              <td class="py-2.5 pr-4 font-medium">María López Vega</td>
+              <td class="py-2.5 pr-4"><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">EV-13</span> Ascenso a sierra <span class="ml-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">Positivo</span></td>
+              <td class="py-2.5 pr-4 text-slate-600">C. Muñoz · Seguridad Andes</td>
+              <td class="py-2.5 pr-4 text-slate-600">✓ Registro de la empresa</td>
+              <td class="py-2.5"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">Apto · sin bloqueo</span></td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 whitespace-nowrap text-slate-500"><b class="text-slate-800">20</b> · Ago · 2025</td>
+              <td class="py-2.5 pr-4 font-medium">Juan Pérez Soto</td>
+              <td class="py-2.5 pr-4"><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">EV-09</span> Recomendación de la directiva del local <span class="ml-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">Positivo</span></td>
+              <td class="py-2.5 pr-4 text-slate-600">C. Muñoz · Seguridad Andes</td>
+              <td class="py-2.5 pr-4 text-slate-600">✓ Carta de la directiva</td>
+              <td class="py-2.5"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">Sin bloqueo</span></td>
+            </tr>
           </tbody>
         </table>
       </div>
+
+      <div class="mt-4 grid gap-3 md:grid-cols-2">
+        <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+          <b>Resultado del filtro:</b> 1 bloqueo local vigente (Juan Pérez Soto, desde 12-12-2026). No puede ingresar a Lider 60, pero no tiene bloqueo de cadena.
+        </div>
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          <b>María López Vega:</b> sin bloqueos en este local; cuenta con registros positivos (buena conducta y ascenso a sierra) y categoría sierra vigente.
+        </div>
+      </div>
+      <p class="mt-3 text-xs text-slate-400">Datos ficticios · Vista de resumen (tipo, fecha, emisor, evidencia): el detalle completo de cada registro lo ve la empresa emisora. Este listado se corresponde con <code class="rounded bg-slate-100 px-1 py-0.5">datos/seed.json</code> (instalación INS-001, Lider 60).</p>
     </div>
   </main>
 
